@@ -10,6 +10,11 @@ const FacilityCatalogue = () => {
   const [editingFacility, setEditingFacility] = useState(null);
   const [formData, setFormData] = useState({ name: '', type: 'Room', status: 'Available', capacity: '' });
 
+  // Filtering states
+  const [filterType, setFilterType] = useState('');
+  const [filterStatus, setFilterStatus] = useState('');
+  const [filterMinCapacity, setFilterMinCapacity] = useState('');
+
   useEffect(() => {
     loadFacilities();
   }, []);
@@ -79,6 +84,13 @@ const FacilityCatalogue = () => {
     }
   };
 
+  const filteredFacilities = facilities.filter(fac => {
+    if (filterType && fac.type !== filterType) return false;
+    if (filterStatus && fac.status !== filterStatus) return false;
+    if (filterMinCapacity && (!fac.capacity || fac.capacity < parseInt(filterMinCapacity, 10))) return false;
+    return true;
+  });
+
   if (loading) return <div className="loading">Initializing Hub Systems...</div>;
 
   return (
@@ -86,6 +98,48 @@ const FacilityCatalogue = () => {
       <div className="catalogue-header">
         <h2>Facilities & Assets</h2>
         <button onClick={() => handleOpenForm()} className="add-btn">+ Create Facility</button>
+      </div>
+
+      <div className="filter-bar glass-panel">
+        <div className="filter-group">
+          <label>Filter by Type:</label>
+          <select value={filterType} onChange={e => setFilterType(e.target.value)}>
+            <option value="">All Types</option>
+            <option value="Room">Room</option>
+            <option value="Lecture Hall">Lecture Hall</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Projector">Projector</option>
+            <option value="Microphone">Microphone</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div className="filter-group">
+          <label>Filter by Status:</label>
+          <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
+            <option value="">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Booked">Booked</option>
+            <option value="Maintenance">Maintenance</option>
+          </select>
+        </div>
+        <div className="filter-group">
+          <label>Min Capacity:</label>
+          <input 
+            type="number" 
+            placeholder="e.g. 20" 
+            value={filterMinCapacity} 
+            onChange={e => setFilterMinCapacity(e.target.value)} 
+          />
+        </div>
+        {(filterType || filterStatus || filterMinCapacity) && (
+          <button className="clear-filters-btn" onClick={() => {
+            setFilterType('');
+            setFilterStatus('');
+            setFilterMinCapacity('');
+          }}>
+            Clear Filters
+          </button>
+        )}
       </div>
 
       {showForm && (
@@ -129,10 +183,10 @@ const FacilityCatalogue = () => {
       )}
 
       <div className="resource-grid">
-        {facilities.length === 0 ? (
-          <div className="empty-state glass-panel">No facilities found. Database is currently empty!</div>
+        {filteredFacilities.length === 0 ? (
+          <div className="empty-state glass-panel">No facilities found matching your criteria.</div>
         ) : (
-          facilities.map(fac => (
+          filteredFacilities.map(fac => (
              <FacilityCard 
                key={fac.id} 
                facility={fac} 
