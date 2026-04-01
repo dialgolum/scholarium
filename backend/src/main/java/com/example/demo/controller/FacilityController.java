@@ -38,11 +38,15 @@ public class FacilityController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Facility> updateFacility(@PathVariable Long id, @RequestBody Facility facilityDetails) {
+    public ResponseEntity<?> updateFacility(@PathVariable Long id, @RequestBody Facility facilityDetails) {
         try {
             return ResponseEntity.ok(facilityService.updateFacility(id, facilityDetails));
         } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
+            System.err.println("Runtime Exception on Update: " + e.getMessage());
+            return ResponseEntity.status(404).body("Facility not found or invalid constraint: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Internal error: " + e.getMessage());
         }
     }
 

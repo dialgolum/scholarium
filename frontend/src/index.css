@@ -200,3 +200,110 @@ body {
   50% { opacity: 1; }
   100% { opacity: 0.6; }
 }
+
+/* Forms */
+.form-modal {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.form-modal h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.facility-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.form-group input, .form-group select {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: rgba(13, 17, 23, 0.8);
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.save-btn {
+  background-color: #2ea043;
+  color: white;
+  min-width: 100px;
+}
+
+.save-btn:hover {
+  background-color: #3fb950;
+}
+
+.cancel-btn {
+  background-color: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.cancel-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  border-top: 1px solid var(--card-border);
+  padding-top: 1rem;
+}
+
+.edit-btn {
+  padding: 0.4em 0.8em;
+  font-size: 0.85rem;
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  flex: 1;
+}
+
+.edit-btn:hover {
+  background-color: rgba(88, 166, 255, 0.1);
+}
+
+.delete-btn {
+  padding: 0.4em 0.8em;
+  font-size: 0.85rem;
+  background-color: transparent;
+  border: 1px solid #f85149;
+  color: #f85149;
+  flex: 1;
+}
+
+.delete-btn:hover {
+  background-color: rgba(248, 81, 73, 0.1);
+  box-shadow: none;
+}

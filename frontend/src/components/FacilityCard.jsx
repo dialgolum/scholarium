@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FacilityCard = ({ facility }) => {
+const FacilityCard = ({ facility, onEdit, onDelete }) => {
   const statusColor = 
     facility.status === 'Available' ? '#2ea043' : 
     facility.status === 'Booked' ? '#d29922' : '#f85149';
@@ -16,6 +16,11 @@ const FacilityCard = ({ facility }) => {
       <div className="card-body">
         <p className="type-label">Type: <span>{facility.type}</span></p>
         {facility.capacity && <p className="capacity-label">Capacity: <span>{facility.capacity} people</span></p>}
+      </div>
+      
+      <div className="card-actions">
+        <button onClick={onEdit} className="edit-btn">Edit</button>
+        <button onClick={onDelete} className="delete-btn">Delete</button>
       </div>
     </div>
   );
