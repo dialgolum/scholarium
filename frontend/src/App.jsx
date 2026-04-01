@@ -1,5 +1,5 @@
 import React from 'react';
-import ResourceCatalogue from './components/ResourceCatalogue';
+import FacilityCatalogue from './components/FacilityCatalogue';
 
 function App() {
   return (
@@ -10,7 +10,7 @@ function App() {
       </header>
       
       <main>
-        <ResourceCatalogue />
+        <FacilityCatalogue />
       </main>
     </div>
   );

@@ -1,23 +1,23 @@
 export const API_BASE_URL = 'http://localhost:8080/api';
 
-export const fetchResources = async () => {
-  const response = await fetch(`${API_BASE_URL}/resources`);
+export const fetchFacilities = async () => {
+  const response = await fetch(`${API_BASE_URL}/facilities`);
   if (!response.ok) {
-    throw new Error('Failed to fetch resources');
+    throw new Error('Failed to fetch facilities');
   }
   return response.json();
 };
 
-export const createResource = async (resource) => {
-  const response = await fetch(`${API_BASE_URL}/resources`, {
+export const createFacility = async (facility) => {
+  const response = await fetch(`${API_BASE_URL}/facilities`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(resource),
+    body: JSON.stringify(facility),
   });
   if (!response.ok) {
-    throw new Error('Failed to create resource');
+    throw new Error('Failed to create facility');
   }
   return response.json();
 };
